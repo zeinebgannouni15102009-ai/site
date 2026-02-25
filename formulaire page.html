@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title> S'inscrire </title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://www.voisins78.fr/images/images/associations/annuaire/art_plastique.jpg") no-repeat center center/cover;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FORM */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+}
+
+form {
+    background-color: #d39a75;
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+    border: 3px solid white;
+    color: white;
+}
+
+.input-control {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-control input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #f3c4a7;
+    background: transparent;
+    color: white;
+}
+
+.input-control.success input {
+    border-color: #4CAF50;
+}
+
+.input-control.error input {
+    border-color: #ff3860;
+}
+
+.error {
+    color: #ffdddd;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background-color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #f1f1f1;
+}
+
+.success-message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html">ACCUEIL</a>
+    <a href="page peinture.html">🎨 PEINTURE</a>
+    <a href="dessin.html">✏️ DESSIN</a>
+    <a href="musique.html">🎵 MUSIQUE</a>
+    <a href="tutoriels.html">📹 TUTORIELS</a>
+    <a href="formulaire page.html">S'ABONNER</a>
+</nav>
+
+<div class="form-container">
+<form id="form">
+    <h2>Abonnez-vous à l'art,<br> votre bulle de bien-être</h2>
+
+    <div class="input-control">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="username">
+        <div class="error"></div>
+    </div>
+
+    <div class="input-control">
+        <label>Mot de passe</label>
+        <input type="password" id="password">
+        <div class="error"></div>
+    </div>
+
+    <button type="submit">S'inscrire</button>
+    <div class="success-message" id="successMessage"></div>
+</form>
+</div>
+
+<script>
+const form = document.getElementById('form');
+const username = document.getElementById('username');
+const password = document.getElementById('password');
+const successMessage = document.getElementById('successMessage');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    validateInputs();
+});
+
+function setError(element, message) {
+    const inputControl = element.parentElement;
+    const errorDisplay = inputControl.querySelector('.error');
+
+    errorDisplay.innerText = message;
+    inputControl.classList.add('error');
+    inputControl.classList.remove('success');
+}
+
+function setSuccess(element) {
+    const inputControl = element.parentElement;
+    const errorDisplay = inputControl.querySelector('.error');
+
+    errorDisplay.innerText = '';
+    inputControl.classList.add('success');
+    inputControl.classList.remove('error');
+}
+
+function validateInputs() {
+    const usernameValue = username.value.trim();
+    const passwordValue = password.value.trim();
+    let isValid = true;
+
+    if (usernameValue === '') {
+        setError(username, "Le nom est obligatoire");
+        isValid = false;
+    } else {
+        setSuccess(username);
+    }
+
+    if (passwordValue === '') {
+        setError(password, "Le mot de passe est obligatoire");
+        isValid = false;
+    } else if (passwordValue.length < 6) {
+        setError(password, "Minimum 6 caractères");
+        isValid = false;
+    } else {
+        setSuccess(password);
+    }
+
+    if (isValid) {
+        successMessage.innerText = "Inscription réussie 🎉";
+        form.reset();
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* Style général */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e7b38d;
+}
+
+/* NAVIGATION */
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #d48c5f;
+    padding: 10px 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+
+nav .active {
+    background-color: #3c63b6;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+nav input {
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+}
+
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f5d7c6;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.hero img {
+    width: 50%;
+    border-radius: 10px;
+}
+
+.hero-text {
+    width: 40%;
+    color: #d14b6d;
+}
+
+.hero-text h1 {
+    font-size: 40px;
+}
+.overlay {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    background-color: rgba(0,0,0,0.4);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+/* SECTION HERO */
+.hero {
+    display: flex;
+    gap: 30px;
+    margin: 30px;
+    padding: 20px;
+    background-color: #f5d7c6;
+    border-radius: 25px;
+}
+
+.hero img {
+    width: 60%;
+    height: 350px;          /* taille fixée */
+    object-fit: cover;      /* image bien cadrée */
+    border-radius: 20px;
+}
+
+.hero-text {
+    width: 40%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 50px;
+    color: #d14b6d;
+}
+
+/* SECTION CARTES */
+.cards {
+    display: flex;
+    gap: 25px;
+    margin: 30px;
+}
+
+.card {
+    position: relative;
+    width: 33%;
+    height: 200px;          /* taille fixée */
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: rgba(0,0,0,0.4);
+    padding: 6px 12px;
+    border-radius: 10px;
+}
